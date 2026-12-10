@@ -1,0 +1,13 @@
+{
+  "name": "aliyun-cdt-keeper",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Schedule-only Cloudflare Worker for Alibaba Cloud ECS and CDT traffic guard",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

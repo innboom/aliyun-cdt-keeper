@@ -1,0 +1,26 @@
+name = "aliyun-cdt-keeper"
+main = "src/index.js"
+compatibility_date = "2026-12-10"
+workers_dev = false
+
+[observability]
+enabled = true
+
+[triggers]
+# Cron uses UTC. This is every 5 minutes.
+crons = ["*/5 * * * *"]
+
+[vars]
+# Change this to your ECS region ID and instance ID.
+ALIYUN_REGION_ID = "ap-northeast-1"
+ALIYUN_ECS_INSTANCE_ID = "CHANGE_ME"
+
+# AUTO means 18 GiB for mainland China or 180 GiB outside mainland China.
+# These defaults leave headroom below the usual 20 / 200 GB monthly CDT free tiers.
+CDT_TRAFFIC_SCOPE = "auto"
+CDT_TRAFFIC_THRESHOLD_GB = "AUTO"
+
+# Safety switch: the first deploy only logs the intended action.
+# Change to "true" only after reviewing dry-run logs.
+ACTIONS_ENABLED = "false"
+ECS_STOPPED_MODE = "StopCharging"
