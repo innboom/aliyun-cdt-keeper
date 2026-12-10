@@ -7,8 +7,8 @@ workers_dev = false
 enabled = true
 
 [triggers]
-# Cron uses UTC. This is every 5 minutes.
-crons = ["*/5 * * * *"]
+# Cron uses UTC. This runs every minute.
+crons = ["* * * * *"]
 
 [vars]
 # Change this to your ECS region ID and instance ID.

@@ -6,7 +6,7 @@
 
 ## 功能与安全默认值
 
-- 每 5 分钟运行一次，Cron 时间按 UTC 计算。
+- 每分钟运行一次，Cron 时间按 UTC 计算。
 - 查询 CDT 账号级公网累计流量，并按中国内地 / 非中国内地额度分区统计。
 - 查询用户指定的单台 ECS；默认只记录“应启动 / 应停止”的决策，不执行启停。
 - 配置 ACTIONS_ENABLED=true 后才会调用 StartInstance 或 StopInstance。
@@ -110,7 +110,7 @@ CDT 统计可能延迟。高速或突发流量可能在控制器看到用量前�
 
 ## 4. 定时任务
 
-wrangler.toml 默认配置为每 5 分钟执行一次：*/5 * * * *。Cloudflare Cron 使用 UTC 时间。可在仓库的 wrangler.toml 修改计划，再重新部署。不要为了更快触发而设置每分钟多次运行；ECS 状态变更本身需要时间，阿里云 CDT 数据也不是实时账本。
+wrangler.toml 默认配置为每分钟执行一次：* * * * *。Cloudflare Cron 使用 UTC 时间。可在仓库的 wrangler.toml 修改计划，再重新部署。每分钟查询不代表实时流量止损：ECS 状态变更本身需要时间，阿里云 CDT 数据也不是实时账本。
 
 Cloudflare Cron Trigger 变更可能需要数分钟传播。可在 Worker 的 Observability 日志确认计划任务已执行。
 
